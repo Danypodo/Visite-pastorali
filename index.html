@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Visite Pastorali Plus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <h1>Visite Pastorali</h1>
+  <label>Argomento:
+    <select id="topic"></select>
+  </label><br>
+  <label>Nome e Cognome: <input id="nome"></label><br>
+  <label>Data: <input type="date" id="data"></label><br>
+  <label>Ora: <input type="time" id="ora"></label><br>
+  <label>Luogo: <input id="luogo"></label><br>
+  <label>Condizioni di salute:<br><textarea id="salute"></textarea></label><br>
+  <label>Condizioni spirituali:<br><textarea id="spirituale"></textarea></label><br>
+  <button onclick="genera()">Genera schema</button>
+  <button onclick="salva()">Salva visita</button>
+  <h2>Schema</h2>
+  <pre id="output"></pre>
+  <h2>Visite salvate</h2>
+  <ul id="saved"></ul>
+<script>
+const topics = [{"id": "scoraggiamento", "titolo": "Scoraggiamento", "scritture": [{"rif": "Proverbi 24:10", "nota": "Pericolo dello scoraggiamento."}, {"rif": "Salmo 23:1-6", "nota": "Geova ci guida e conforta."}, {"rif": "Isaia 41:10, 13", "nota": "Non temere: ‘Io ti aiuterò’."}, {"rif": "2 Corinti 1:3-4", "nota": "Dio del conforto incoraggia e ci rende capaci di confortare."}, {"rif": "Matteo 11:28-30", "nota": "Gesù ristora gli affaticati."}], "esempi": [{"titolo": "Gesù tratta con delicatezza i scoraggiati", "rif": "Matteo 12:15-21", "spunto": "Compassione e tatto."}], "domande": ["Cosa ti pesa di più in questo momento?", "Quale aiuto pratico e spirituale può alleviare il peso?", "Quale versetto ti dà più pace oggi?"]}, {"id": "pettegolezzo", "titolo": "Pettegolezzo", "scritture": [{"rif": "Proverbi 25:23", "nota": "Il pettegolezzo genera tensione."}, {"rif": "Proverbi 20:19", "nota": "Evita chi sparla."}, {"rif": "1 Tessalonicesi 4:11", "nota": "Occuparsi dei propri affari."}, {"rif": "1 Pietro 4:15", "nota": "Non intromettersi negli affari altrui."}], "esempi": [{"titolo": "Miriam e Aronne criticano Mosè", "rif": "Numeri 12:1-15", "spunto": "Le conseguenze del parlare male."}], "domande": ["Quali danni ha creato il pettegolezzo?", "Come trasformare la conversazione per edificare?", "Quale passo ricorderai prima di parlare?"]}, {"id": "contrasti", "titolo": "Contrasti tra fratelli", "scritture": [{"rif": "Romani 12:17-18", "nota": "Cercare la pace fin dove dipende da noi."}, {"rif": "Giacomo 1:19-20", "nota": "Rapidi ad ascoltare, lenti all’ira."}, {"rif": "Levitico 19:17-18", "nota": "Non serbare rancore, ama il prossimo."}, {"rif": "Matteo 5:23-24", "nota": "Riconciliati con il fratello."}, {"rif": "Proverbi 19:11", "nota": "È gloria passare sopra a una trasgressione."}], "esempi": [{"titolo": "Abigail placa Davide", "rif": "1 Samuele 25:23-35", "spunto": "Parole pacifiche che evitano un male."}], "domande": ["Qual è il punto preciso di contrasto?", "Quale passo concreto puoi fare oggi per la pace?", "C’è qualcosa che puoi perdonare e lasciare andare?"]}, {"id": "liti", "titolo": "Liti, litigi", "scritture": [{"rif": "Proverbi 17:14", "nota": "Interrompere la lite prima che divampi."}, {"rif": "Proverbi 26:17", "nota": "Non immischiarsi nelle contese altrui."}, {"rif": "2 Timoteo 2:23", "nota": "Evita dispute sciocche."}], "esempi": [{"titolo": "Abramo promuove la pace con Lot", "rif": "Genesi 13:5-9", "spunto": "Spirito di pace e rinuncia personale."}], "domande": ["Cosa alimenta questa lite?", "Qual è un esito pacifico accettabile per tutti?", "Chi può fungere da pacificatore?"]}, {"id": "incoraggiamento", "titolo": "Incoraggiamento", "scritture": [{"rif": "Efesini 4:29", "nota": "Parole che edificano."}, {"rif": "Ebrei 10:24-25", "nota": "Incoraggiarsi e radunarsi."}], "esempi": [{"titolo": "Il re Asa trae coraggio", "rif": "2 Cronache 15:1-8", "spunto": "Un messaggio di Geova ridà forza."}], "domande": ["In che modo possiamo essere un rinfresco per il cuore?", "Quale bisogno specifico vuoi incoraggiare?"]}, {"id": "ansia", "titolo": "Ansietà e preoccupazioni", "scritture": [{"rif": "Matteo 6:25-34"}, {"rif": "Filippesi 4:6-7"}, {"rif": "1 Pietro 5:7"}], "esempi": [], "domande": ["Quali sono le tue preoccupazioni principali?", "Come puoi affidarle a Geova in preghiera?"]}, {"id": "lutto", "titolo": "Lutto e perdita", "scritture": [{"rif": "Giovanni 11:25-26"}, {"rif": "2 Corinti 1:3-4"}, {"rif": "Rivelazione 21:3-4"}], "esempi": [], "domande": ["Cosa ti dà più conforto nelle promesse di Geova?", "Come possiamo sostenerti come congregazione?"]}, {"id": "matrimonio", "titolo": "Matrimonio in difficoltà", "scritture": [{"rif": "Efesini 5:33"}, {"rif": "Colossesi 3:19"}, {"rif": "1 Pietro 3:1-2,7"}], "esempi": [], "domande": ["Qual è il punto di tensione maggiore?", "Cosa puoi fare per rafforzare l’amore reciproco?"]}, {"id": "giovani", "titolo": "Giovani e pressioni", "scritture": [{"rif": "1 Timoteo 4:12"}, {"rif": "Proverbi 13:20"}, {"rif": "Ecclesiaste 12:1"}], "esempi": [], "domande": ["Quali pressioni senti più forti?", "Quali buoni amici possono aiutarti?"]}, {"id": "dipendenze", "titolo": "Uso di alcol e droghe", "scritture": [{"rif": "Proverbi 23:20-21"}, {"rif": "Efesini 5:18"}], "esempi": [], "domande": ["Hai riconosciuto situazioni a rischio?", "Quali alternative sane puoi coltivare?"]}, {"id": "adunanze", "titolo": "Trascurare le adunanze", "scritture": [{"rif": "Ebrei 10:24-25"}, {"rif": "2 Pietro 1:5-8"}, {"rif": "Salmo 122:1"}], "esempi": [], "domande": ["Cosa ti ha ostacolato nel frequentare?", "Quale beneficio ricordi dalle adunanze?"]}, {"id": "economia", "titolo": "Problemi economici", "scritture": [{"rif": "Matteo 6:31-33"}, {"rif": "Filippesi 4:11-13"}, {"rif": "Proverbi 30:8-9"}], "esempi": [], "domande": ["Qual è la tua difficoltà principale?", "Come puoi confidare nella cura di Geova?"]}, {"id": "persecuzione", "titolo": "Persecuzione", "scritture": [{"rif": "2 Timoteo 3:12"}, {"rif": "1 Pietro 4:12-14"}, {"rif": "Matteo 5:10-12"}], "esempi": [], "domande": ["Quali pressioni affronti?", "Quale promessa ti rafforza di più?"]}];
+const select = document.getElementById('topic');
+topics.forEach(t => { let o=document.createElement('option'); o.value=t.id; o.textContent=t.titolo; select.appendChild(o); });
+function genera(){
+  let t=topics.find(x=>x.id==select.value);
+  let schema="VISITA: "+document.getElementById('nome').value+"\n"+
+             "Data: "+document.getElementById('data').value+" "+document.getElementById('ora').value+"\n"+
+             "Luogo: "+document.getElementById('luogo').value+"\n\n"+
+             "Salute: "+document.getElementById('salute').value+"\n"+
+             "Spirituale: "+document.getElementById('spirituale').value+"\n\n";
+  schema+="Tema: "+t.titolo+"\nScritture:\n";
+  t.scritture.forEach(s=>schema+="- "+s.rif+" "+(s.nota||"")+"\n");
+  if(t.esempi.length){schema+="\nEsempi:\n"; t.esempi.forEach(e=>schema+="- "+e.titolo+" ("+e.rif+"): "+e.spunto+"\n");}
+  if(t.domande.length){schema+="\nDomande:\n"; t.domande.forEach(d=>schema+="- "+d+"\n");}
+  document.getElementById('output').textContent=schema;
+}
+function salva(){
+  let v=document.getElementById('output').textContent;
+  if(!v)return;
+  let arr=JSON.parse(localStorage.getItem('visite')||'[]');
+  arr.push(v);
+  localStorage.setItem('visite',JSON.stringify(arr));
+  render();
+}
+function render(){
+  let arr=JSON.parse(localStorage.getItem('visite')||'[]');
+  let ul=document.getElementById('saved'); ul.innerHTML="";
+  arr.forEach((v,i)=>{ let li=document.createElement('li'); li.textContent=v.split("\n")[0]; ul.appendChild(li); });
+}
+render();
+</script>
+</body>
+</html>
